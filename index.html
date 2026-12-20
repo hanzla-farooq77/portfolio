@@ -4,12 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hanzla Farooq — Flutter & Node.js Developer</title>
+<meta name="theme-color" content="#0e0a07" />
+<meta property="og:title" content="Hanzla Farooq — Flutter Developer" />
+<meta property="og:description" content="Cross-platform Flutter apps with Firebase, Supabase, BLoC & Riverpod, plus Node.js backends." />
+<meta property="og:image" content="./src/assets/hanzla.jpg" />
+<link rel="icon" href="./src/assets/hanzla.jpg" />
 <meta name="description" content="Hanzla Farooq — Flutter & Node.js developer building fast, beautiful mobile apps with robust backends." />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <style>
-:root{--bg:#07090f;--bg2:#0c1018;--card:rgba(255,255,255,.035);--card-h:rgba(255,255,255,.07);--line:rgba(255,255,255,.08);--a:#5eead4;--b:#818cf8;--c:#f472b6;--text:#eef1f7;--mute:#8b93a7;--dim:#555d73;
---grad:linear-gradient(120deg,#5eead4,#818cf8 55%,#f472b6);--fd:"Space Grotesk",sans-serif;--fb:"Inter",sans-serif;--fm:"JetBrains Mono",monospace}
+:root{--bg:#0e0a07;--bg2:#17110b;--card:rgba(255,238,214,.04);--card-h:rgba(255,238,214,.08);--line:rgba(255,232,200,.1);--a:#f2b866;--b:#e2865a;--c:#4fb8b0;--text:#f7ecdc;--mute:#a89a87;--dim:#6e6253;
+--grad:linear-gradient(120deg,#f8d48e,#f2a65a 50%,#e0705a);--fd:"Space Grotesk",sans-serif;--fb:"Inter",sans-serif;--fm:"JetBrains Mono",monospace}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);font-weight:300;overflow-x:hidden;line-height:1.6}
@@ -27,12 +32,12 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @keyframes loadBar{from{width:0}to{width:100%}}
 /* cursor */
 .cursor{width:8px;height:8px;background:var(--a);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .15s;mix-blend-mode:screen}
-.cursor-ring{width:34px;height:34px;border:1px solid rgba(94,234,212,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9997;transition:width .3s,height .3s}
+.cursor-ring{width:34px;height:34px;border:1px solid rgba(242,184,102,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9997;transition:width .3s,height .3s}
 body.hovering .cursor{transform:scale(2)}body.hovering .cursor-ring{width:56px;height:56px;border-color:var(--a)}
 @media(hover:none){.cursor,.cursor-ring{display:none}}
 /* nav */
 nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;width:min(1100px,calc(100% - 28px));padding:.7rem .8rem .7rem 1.4rem;display:flex;align-items:center;justify-content:space-between;border:1px solid transparent;border-radius:100px;transition:.4s}
-nav.scrolled{background:rgba(10,13,20,.7);backdrop-filter:blur(18px);border-color:var(--line);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+nav.scrolled{background:rgba(20,14,9,.7);backdrop-filter:blur(18px);border-color:var(--line);box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .nav-logo{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-.5px}
 .nav-logo i{font-style:normal;color:var(--a)}
 .nav-links{display:flex;gap:.2rem;list-style:none;align-items:center}
@@ -43,7 +48,7 @@ nav.scrolled{background:rgba(10,13,20,.7);backdrop-filter:blur(18px);border-colo
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.6rem}
 .hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:.3s}
 @media(max-width:820px){.hamburger{display:flex}
-.nav-links{position:fixed;top:0;right:-100%;height:100vh;width:72%;max-width:320px;background:rgba(8,11,18,.97);backdrop-filter:blur(30px);flex-direction:column;justify-content:center;gap:1.2rem;border-left:1px solid var(--line);transition:right .4s cubic-bezier(.16,1,.3,1)}
+.nav-links{position:fixed;top:0;right:-100%;height:100vh;width:72%;max-width:320px;background:rgba(16,11,7,.97);backdrop-filter:blur(30px);flex-direction:column;justify-content:center;gap:1.2rem;border-left:1px solid var(--line);transition:right .4s cubic-bezier(.16,1,.3,1)}
 .nav-links.open{right:0}.nav-links a{font-size:1.05rem}}
 main{position:relative;z-index:1}
 section{padding:6.5rem 1.5rem}
@@ -59,9 +64,9 @@ section{padding:6.5rem 1.5rem}
 /* hero */
 #home{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:7rem 1.5rem 5rem}
 .orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
-.o1{width:560px;height:560px;background:rgba(129,140,248,.2);top:-12%;left:-12%}
-.o2{width:480px;height:480px;background:rgba(94,234,212,.14);bottom:-5%;right:-8%}
-.o3{width:300px;height:300px;background:rgba(244,114,182,.12);top:35%;left:45%}
+.o1{width:560px;height:560px;background:rgba(226,134,90,.2);top:-12%;left:-12%}
+.o2{width:480px;height:480px;background:rgba(242,184,102,.14);bottom:-5%;right:-8%}
+.o3{width:300px;height:300px;background:rgba(79,184,176,.12);top:35%;left:45%}
 .hero-inner{text-align:center;max-width:920px;position:relative}
 .hero-badge{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:2rem;padding:.45rem 1.1rem;border:1px solid rgba(74,222,128,.3);background:rgba(74,222,128,.08);border-radius:100px;font-family:var(--fm);font-size:.74rem;color:#4ade80;font-weight:600;animation:fadeDown .8s both}
 .dot{width:7px;height:7px;background:#4ade80;border-radius:50%;box-shadow:0 0 8px #4ade80;animation:pulse 2s infinite}
@@ -69,18 +74,18 @@ section{padding:6.5rem 1.5rem}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .hero-hi{font-family:var(--fm);color:var(--mute);font-size:.95rem;margin-bottom:.6rem;animation:fadeUp .9s .05s both}
-.hero-name{font-family:var(--fd);font-size:clamp(3.4rem,11vw,8rem);font-weight:700;line-height:.95;letter-spacing:-5px;background:linear-gradient(170deg,#fff 35%,rgba(255,255,255,.45));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.2rem;animation:fadeUp .9s .1s both}
+.hero-name{font-family:var(--fd);font-size:clamp(3.4rem,11vw,8rem);font-weight:700;line-height:.95;letter-spacing:-5px;background:linear-gradient(170deg,#fff7e8 35%,rgba(255,240,215,.45));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.2rem;animation:fadeUp .9s .1s both}
 .hero-typing-wrap{font-family:var(--fm);font-size:clamp(1rem,2.4vw,1.35rem);color:var(--a);margin-bottom:1.4rem;min-height:2em;animation:fadeUp .9s .2s both}
 .cursor-blink{animation:blink .8s step-end infinite}@keyframes blink{50%{opacity:0}}
 .hero-desc{font-size:clamp(1rem,2vw,1.12rem);color:var(--mute);max-width:600px;margin:0 auto 2.2rem;line-height:1.8;animation:fadeUp .9s .3s both}
 .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;animation:fadeUp .9s .4s both}
 .btn-primary,.btn-outline{padding:.85rem 1.8rem;border-radius:100px;font-family:var(--fb);font-weight:500;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem;transition:.3s}
 .btn-primary{background:var(--text);color:var(--bg);font-weight:600}
-.btn-primary:hover{transform:translateY(-3px);background:var(--a);box-shadow:0 14px 40px rgba(94,234,212,.3)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--a);box-shadow:0 14px 40px rgba(242,184,102,.3)}
 .btn-outline{border:1px solid var(--line);color:var(--text);background:var(--card);backdrop-filter:blur(10px)}
 .btn-outline:hover{border-color:var(--a);color:var(--a);transform:translateY(-3px)}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:4rem;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;animation:fadeUp .9s .5s both}
-.hero-stats>div{background:rgba(10,13,20,.85);padding:1.4rem .6rem;backdrop-filter:blur(10px)}
+.hero-stats>div{background:rgba(20,14,9,.85);padding:1.4rem .6rem;backdrop-filter:blur(10px)}
 .hero-stat-num{font-family:var(--fd);font-size:2.1rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-stat-label{font-size:.76rem;color:var(--mute);letter-spacing:.05em}
 @media(max-width:560px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
@@ -94,26 +99,26 @@ section{padding:6.5rem 1.5rem}
 .about-visual{position:relative;display:flex;align-items:center;justify-content:center;padding:1.5rem}
 .about-avatar-ring{width:min(300px,75vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--a),var(--b),var(--c),var(--a));padding:3px;animation:spin 10s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.about-avatar-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1a2133,var(--bg2));display:flex;align-items:center;justify-content:center;font-size:6rem}
-.about-floating-badge{position:absolute;padding:.55rem .95rem;background:rgba(14,18,28,.8);border:1px solid var(--line);border-radius:14px;font-family:var(--fm);font-size:.74rem;backdrop-filter:blur(12px);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.about-avatar-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2b1e12,var(--bg2));display:flex;align-items:center;justify-content:center;font-size:6rem}
+.about-floating-badge{position:absolute;padding:.55rem .95rem;background:rgba(26,19,12,.8);border:1px solid var(--line);border-radius:14px;font-family:var(--fm);font-size:.74rem;backdrop-filter:blur(12px);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .b1{top:8%;right:0;animation:fl 4s ease-in-out infinite}.b2{bottom:12%;left:-2%;animation:fl 4s ease-in-out 1.5s infinite}.b3{top:52%;right:-3%;animation:fl 4s ease-in-out 3s infinite}
 @keyframes fl{50%{transform:translateY(-10px)}}
 .about-text p{color:var(--mute);line-height:1.9;margin-bottom:1.1rem}
 .about-text p strong{color:var(--a);font-weight:500}
 .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.8rem}
 .about-card{padding:1.2rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:.3s}
-.about-card:hover{border-color:rgba(129,140,248,.4);background:var(--card-h);transform:translateY(-4px)}
+.about-card:hover{border-color:rgba(226,134,90,.4);background:var(--card-h);transform:translateY(-4px)}
 .about-card-num{font-family:var(--fd);font-size:1.9rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .about-card-label{font-size:.78rem;color:var(--mute)}
 /* skills */
 .skills-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
 .skill-box{padding:1.8rem;background:var(--card);border:1px solid var(--line);border-radius:24px;transition:.3s}
-.skill-box:hover{border-color:rgba(94,234,212,.3);background:var(--card-h)}
+.skill-box:hover{border-color:rgba(242,184,102,.3);background:var(--card-h)}
 .skill-cat-title{font-family:var(--fm);font-size:.72rem;color:var(--b);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem}
 .skills-grid{display:flex;flex-wrap:wrap;gap:.55rem}
 .skill-pill{padding:.5rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:100px;font-size:.82rem;font-weight:400;color:var(--text);display:flex;align-items:center;gap:.5rem;transition:.25s}
 .skill-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad)}
-.skill-pill:hover{border-color:var(--a);color:var(--a);transform:translateY(-2px);background:rgba(94,234,212,.08)}
+.skill-pill:hover{border-color:var(--a);color:var(--a);transform:translateY(-2px);background:rgba(242,184,102,.08)}
 /* projects */
 .filter-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2.8rem}
 .filter-btn{padding:.5rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:100px;font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--mute);cursor:pointer;transition:.3s}
@@ -132,18 +137,18 @@ section{padding:6.5rem 1.5rem}
 .project-body h3{font-family:var(--fd);font-size:1.15rem;font-weight:600;margin-bottom:.45rem}
 .project-body p{font-size:.85rem;color:var(--mute);line-height:1.75;margin-bottom:1rem;flex:1}
 .project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
-.project-tag{padding:.2rem .65rem;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.2);border-radius:100px;font-size:.68rem;color:#a5b4fc;font-family:var(--fm)}
+.project-tag{padding:.2rem .65rem;background:rgba(226,134,90,.1);border:1px solid rgba(226,134,90,.2);border-radius:100px;font-size:.68rem;color:#f3c98b;font-family:var(--fm)}
 .project-links{display:flex;gap:.6rem}
 .project-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;font-size:.78rem;font-weight:500;color:var(--mute);text-decoration:none;transition:.25s}
-.project-link:hover{background:rgba(94,234,212,.1);border-color:rgba(94,234,212,.4);color:var(--a);transform:translateY(-1px)}
+.project-link:hover{background:rgba(242,184,102,.1);border-color:rgba(242,184,102,.4);color:var(--a);transform:translateY(-1px)}
 .project-link svg{width:14px;height:14px}
 /* services */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
 .service-card{padding:2rem;background:var(--card);border:1px solid var(--line);border-radius:26px;transition:.4s;position:relative;overflow:hidden}
-.service-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at 0 0,rgba(129,140,248,.14),transparent 60%);opacity:0;transition:.4s}
+.service-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at 0 0,rgba(226,134,90,.14),transparent 60%);opacity:0;transition:.4s}
 .service-card:hover::before{opacity:1}
-.service-card:hover{border-color:rgba(129,140,248,.35);transform:translateY(-5px)}
-.service-icon{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,rgba(94,234,212,.15),rgba(129,140,248,.15));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1.2rem;color:var(--a);position:relative}
+.service-card:hover{border-color:rgba(226,134,90,.35);transform:translateY(-5px)}
+.service-icon{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,rgba(242,184,102,.15),rgba(226,134,90,.15));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1.2rem;color:var(--a);position:relative}
 .service-card h3{font-family:var(--fd);font-size:1.1rem;font-weight:600;margin-bottom:.5rem;position:relative}
 .service-card p{font-size:.86rem;color:var(--mute);line-height:1.7;position:relative}
 /* timeline */
@@ -151,25 +156,25 @@ section{padding:6.5rem 1.5rem}
 .timeline{position:relative}
 .timeline::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--a),var(--b),var(--c),transparent)}
 .timeline-item{padding:0 0 1.8rem 3.6rem;position:relative}
-.timeline-dot{position:absolute;left:12px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--a);box-shadow:0 0 14px rgba(94,234,212,.5);transition:.3s}
+.timeline-dot{position:absolute;left:12px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--a);box-shadow:0 0 14px rgba(242,184,102,.5);transition:.3s}
 .timeline-item:hover .timeline-dot{background:var(--a)}
 .timeline-content{padding:1.4rem 1.6rem;background:var(--card);border:1px solid var(--line);border-radius:20px;transition:.3s}
-.timeline-item:hover .timeline-content{border-color:rgba(94,234,212,.35);transform:translateX(6px)}
-.timeline-year{display:inline-block;font-family:var(--fm);font-size:.7rem;color:var(--a);letter-spacing:.1em;margin-bottom:.6rem;padding:.2rem .65rem;border-radius:100px;background:rgba(94,234,212,.1)}
+.timeline-item:hover .timeline-content{border-color:rgba(242,184,102,.35);transform:translateX(6px)}
+.timeline-year{display:inline-block;font-family:var(--fm);font-size:.7rem;color:var(--a);letter-spacing:.1em;margin-bottom:.6rem;padding:.2rem .65rem;border-radius:100px;background:rgba(242,184,102,.1)}
 .timeline-content h3{font-family:var(--fd);font-size:1.05rem;font-weight:600;margin-bottom:.3rem}
 .timeline-content p{font-size:.86rem;color:var(--mute);line-height:1.7}
 /* contact */
 #contact .container{max-width:760px}
-.contact-card{background:linear-gradient(160deg,rgba(129,140,248,.1),rgba(94,234,212,.04) 60%,var(--card));border:1px solid var(--line);border-radius:32px;padding:3rem 2rem;position:relative;overflow:hidden;text-align:center}
+.contact-card{background:linear-gradient(160deg,rgba(226,134,90,.1),rgba(242,184,102,.04) 60%,var(--card));border:1px solid var(--line);border-radius:32px;padding:3rem 2rem;position:relative;overflow:hidden;text-align:center}
 .contact-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
 .contact-socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
 .social-btn{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:1rem;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:.9rem;font-weight:500;transition:.3s}
 .social-btn i{font-size:1.15rem;color:var(--a)}
-.social-btn:hover{background:rgba(94,234,212,.1);border-color:var(--a);transform:translateY(-4px)}
+.social-btn:hover{background:rgba(242,184,102,.1);border-color:var(--a);transform:translateY(-4px)}
 .contact-note{color:var(--mute);margin-top:1.8rem;font-size:.85rem}
 footer{padding:2.2rem 1.5rem;border-top:1px solid var(--line);text-align:center;position:relative;z-index:1}
 footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
-#back-top{position:fixed;bottom:1.6rem;right:1.6rem;z-index:200;width:46px;height:46px;background:rgba(14,18,28,.8);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--a);cursor:pointer;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(10px)}
+#back-top{position:fixed;bottom:1.6rem;right:1.6rem;z-index:200;width:46px;height:46px;background:rgba(26,19,12,.8);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--a);cursor:pointer;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(10px)}
 #back-top.visible{opacity:1;pointer-events:all}#back-top:hover{transform:translateY(-3px);border-color:var(--a)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -182,13 +187,13 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
 .marquee-track span{font-family:var(--fd);font-size:1.25rem;font-weight:600;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:3rem;letter-spacing:-.3px}
 .marquee-track span::after{content:"✦";color:var(--b);font-size:.8rem}
 @keyframes marq{to{transform:translateX(-50%)}}
-.project-card::after,.service-card::after,.skill-box::after,.about-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(129,140,248,.16),transparent 60%)}
+.project-card::after,.service-card::after,.skill-box::after,.about-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(226,134,90,.16),transparent 60%)}
 .project-card:hover::after,.service-card:hover::after,.skill-box:hover::after,.about-card:hover::after{opacity:1}
 .skill-box,.about-card{position:relative}
 .project-thumb{height:200px}
 .thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .project-card:hover .thumb-img{transform:scale(1.08)}
-.project-thumb.has-img .project-thumb-bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(5,8,16,.85),transparent 55%)}
+.project-thumb.has-img .project-thumb-bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,7,4,.85),transparent 55%)}
 .project-thumb.has-img .thumb-num,.project-thumb.has-img .thumb-glow{display:none}
 .project-thumb.has-img .thumb-title-text{z-index:2;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .project-link.live{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
@@ -199,15 +204,25 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
 /* ── photo ── */
 .about-avatar-ring{background:none;animation:none;position:relative;padding:5px;width:min(340px,80vw)}
 .about-avatar-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--a),var(--b),var(--c),var(--a));animation:spin 10s linear infinite;filter:blur(.3px)}
-.about-avatar-ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;background:conic-gradient(from 90deg,rgba(94,234,212,.25),rgba(129,140,248,.25),rgba(244,114,182,.25),rgba(94,234,212,.25));filter:blur(34px);z-index:-1}
+.about-avatar-ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;background:conic-gradient(from 90deg,rgba(242,184,102,.25),rgba(226,134,90,.25),rgba(79,184,176,.25),rgba(242,184,102,.25));filter:blur(34px);z-index:-1}
 .about-avatar-inner{position:relative;overflow:hidden;border:4px solid var(--bg)}
 .about-avatar-inner img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .about-visual:hover .about-avatar-inner img{transform:scale(1.06)}
-.hero-avatar{width:96px;height:96px;margin:0 auto 1.3rem;padding:3px;border-radius:50%;background:var(--grad);box-shadow:0 0 40px rgba(129,140,248,.35);animation:fadeDown .8s both}
+.hero-avatar{width:96px;height:96px;margin:0 auto 1.3rem;padding:3px;border-radius:50%;background:var(--grad);box-shadow:0 0 40px rgba(226,134,90,.35);animation:fadeDown .8s both}
 .hero-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 16%;border:3px solid var(--bg);display:block}
+
+/* ── golden-hour finish ── */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:10000;box-shadow:0 0 12px rgba(242,184,102,.6)}
+.nav-links a.active:not(.cta){color:var(--text);background:var(--card-h)}
+.b4{top:30%;left:-5%;animation:fl 4s ease-in-out .8s infinite}
+.about-floating-badge i{color:var(--a);margin-right:.35rem}
+.about-tagline{font-family:var(--fm);font-size:.74rem;color:var(--a);letter-spacing:.04em;padding:.7rem 1rem;border:1px dashed rgba(242,184,102,.35);border-radius:12px;background:rgba(242,184,102,.05);line-height:1.8}
+.about-avatar-inner img{filter:saturate(1.05) contrast(1.03)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px circle at 85% -10%,rgba(242,184,102,.1),transparent 60%)}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 <canvas id="particle-canvas"></canvas>
@@ -240,7 +255,7 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
     <div class="hero-hi">&lt;hello world /&gt; I'm</div>
     <h1 class="hero-name">Hanzla<br />Farooq</h1>
     <div class="hero-typing-wrap"><span id="typing-text"></span><span class="cursor-blink">_</span></div>
-    <p class="hero-desc">Full-stack Developer specializing in Flutter & Node.js. I craft seamless mobile experiences paired with robust, scalable backends — pixel-perfect on every device.</p>
+    <p class="hero-desc">Flutter Developer specializing in cross-platform mobile app development with Dart. Experienced in state management using BLoC and Riverpod, backend integration with Firebase and Supabase, and building REST APIs using Node.js.</p>
     <div class="hero-btns">
       <a href="./src/assets/Hanzla-Farooq-Resume.pdf" download="Hanzla-Farooq-Resume.pdf" class="btn-primary"><i class="fas fa-download"></i> Download CV</a>
       <a href="https://github.com/hanzla-farooq77?tab=repositories" class="btn-outline"><i class="fab fa-github"></i> View Work</a>
@@ -257,45 +272,25 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee">
-  <span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Firebase</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Supabase</span><span>REST APIs</span><span>JWT</span><span>React</span><span>Stripe</span>
+  <span>Flutter</span><span>Dart</span><span>BLoC</span><span>Riverpod</span><span>Firebase</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Supabase</span><span>REST APIs</span><span>JWT</span><span>React</span><span>Stripe</span>
 </div></div>
-
 
 <section id="about">
   <div class="container">
     <div class="about-visual reveal">
       <div class="about-avatar-ring"><div class="about-avatar-inner"><img src="./src/assets/hanzla.jpg" alt="Hanzla Farooq" onerror="this.replaceWith(document.createTextNode('👨‍💻'))"></div></div>
-      <div class="about-floating-badge b1"> Flutter</div>
-      <div class="about-floating-badge b4"> BloC</div>
-      <div class="about-floating-badge b2">⚡ Node.js </div>
-      <div class="about-floating-badge b3"> Firebase</div>
+      <div class="about-floating-badge b1"><i class="fas fa-mobile-screen"></i> Flutter</div>
+      <div class="about-floating-badge b4"><i class="fas fa-cubes"></i> BLoC</div>
+      <div class="about-floating-badge b2"><i class="fab fa-node-js"></i> Node.js</div>
+      <div class="about-floating-badge b3"><i class="fas fa-fire"></i> Firebase</div>
     </div>
     <div class="about-text">
       <div class="section-label">Who I Am</div>
       <h2 class="section-title">Passionate about <span class="grad-text">building things</span> that matter</h2>
-
-      <p>
-        I'm <strong>Hanzla Farooq</strong>, a Flutter Developer passionate
-        about building high-quality cross-platform mobile applications.
-        I specialize in <strong>Dart and Flutter</strong>, creating
-        responsive, scalable, and user-friendly mobile experiences.
-      </p>
-
-      <p>
-        My expertise includes <strong>Firebase, Supabase, BLoC,
-        Riverpod, Provider, Hive, and Stripe</strong>. I focus on
-        clean architecture, state management, API integration,
-        authentication, and building reliable mobile applications.
-      </p>
-
-<p>
-  I work with <strong>Node.js</strong> for backend development,
-  building REST APIs and integrating backend services with Flutter
-  applications.
-</p>
-
-      <p><strong>Flutter Developer | Cross-Platform App Development | Dart | Firebase | Supabase | BLoC | Riverpod | Provider | Stripe | Hive | Node.js</strong></p>
-
+      <p>I'm <strong>Hanzla Farooq</strong>, a Flutter Developer passionate about building high-quality cross-platform mobile applications. I specialize in <strong>Dart and Flutter</strong>, creating responsive, scalable, and user-friendly mobile experiences.</p>
+      <p>My expertise includes <strong>Firebase, Supabase, BLoC, Riverpod, Provider, Hive, and Stripe</strong>. I focus on clean architecture, state management, API integration, authentication, and building reliable mobile applications.</p>
+      <p>I work with <strong>Node.js</strong> for backend development, building REST APIs and integrating backend services with Flutter applications.</p>
+      <div class="about-tagline">Flutter · Dart · BLoC · Riverpod · Firebase · Supabase · Stripe · Hive · Node.js</div>
       <div class="about-grid">
         <div class="about-card"><div class="about-card-num counter" data-target="2">2</div><div class="about-card-label">Years of Experience</div></div>
         <div class="about-card"><div class="about-card-num counter" data-target="15">15</div><div class="about-card-label">Projects Completed</div></div>
@@ -304,7 +299,6 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
     </div>
   </div>
 </section>
-
 
 <section id="skills">
   <div class="container">
@@ -315,9 +309,9 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
     </div>
     <div class="skills-categories">
       <div class="skill-box reveal"><div class="skill-cat-title">Mobile Development</div><div class="skills-grid">
-        <div class="skill-pill">Flutter</div><div class="skill-pill">Dart</div><div class="skill-pill">Riverpod</div><div class="skill-pill">Flutter Animations</div><div class="skill-pill">Provider</div><div class="skill-pill">Android Studio</div></div></div>
+        <div class="skill-pill">Flutter</div><div class="skill-pill">Dart</div><div class="skill-pill">BLoC</div><div class="skill-pill">Riverpod</div><div class="skill-pill">Hive</div><div class="skill-pill">Flutter Animations</div><div class="skill-pill">Provider</div><div class="skill-pill">Android Studio</div><div class="skill-pill">Antigravity</div></div></div>
       <div class="skill-box reveal reveal-delay-1"><div class="skill-cat-title">Backend & APIs</div><div class="skills-grid">
-        <div class="skill-pill">Node.js</div><div class="skill-pill">Express.js</div><div class="skill-pill">MongoDB</div><div class="skill-pill">JWT Auth</div><div class="skill-pill">Firebase</div><div class="skill-pill">REST APIs</div><div class="skill-pill">Postman</div></div></div>
+        <div class="skill-pill">Node.js</div><div class="skill-pill">Express.js</div><div class="skill-pill">MongoDB</div><div class="skill-pill">JWT Auth</div><div class="skill-pill">Firebase</div><div class="skill-pill">Supabase</div><div class="skill-pill">REST APIs</div><div class="skill-pill">Postman</div><div class="skill-pill">Stripe</div></div></div>
       <div class="skill-box reveal reveal-delay-2"><div class="skill-cat-title">Frontend & Tools</div><div class="skills-grid">
         <div class="skill-pill">React.js</div><div class="skill-pill">Tailwind CSS</div><div class="skill-pill">Git / GitHub</div><div class="skill-pill">Firestore</div><div class="skill-pill">VS Code</div></div></div>
     </div>
@@ -390,7 +384,7 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
         <a href="https://www.linkedin.com/in/hanzla-farooq-7562742b5/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
         <a href="mailto:hanzlafarooq9696@gmail.com" class="social-btn" title="Email"><i class="fas fa-envelope"></i><span>Email</span></a>
         <a href="https://github.com/hanzla-farooq77" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub"><i class="fab fa-github"></i><span>GitHub</span></a>
-        <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer" class="social-btn insta" title="Instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+        <a href="https://instagram.com/hanzla.dev77/" target="_blank" rel="noopener noreferrer" class="social-btn insta" title="Instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
         <a href="https://wa.me/923055593570" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
       </div>
       <p class="contact-note">Open to opportunities and collaborations.</p>
@@ -399,7 +393,7 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
 </section>
 </main>
 
-<footer><p>© 2025 <span>Hanzla Farooq</span> — Crafted with passion &amp; <span>♥</span></p></footer>
+<footer><p>© 2026 <span>Hanzla Farooq</span> — Crafted with passion &amp; <span>♥</span></p></footer>
 <div id="back-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"><i class="fas fa-chevron-up"></i></div>
 
 <script>
@@ -410,15 +404,15 @@ footer p{color:var(--dim);font-size:.82rem}footer span{color:var(--a)}
    Optional: set  live: "https://..."  to show a "Live Demo" button instead of "Open Repo".
    If image is empty (""), a gradient card is shown automatically. */
 const projectsData = [
-  { id: 1, title: "Habit Tracker", category: "flutter", desc: "A modern habit tracking app with daily progress, analytics, reminders, and secure user authentication.", tech: ["Flutter","Dart","Firebase","Riverpod","Hive"], github: "https://github.com/hanzla-farooq77/habit_tracker_app", image: "", live: "", color: "#0f172a", accent: "#22c55e" },
-  { id: 2, title: "Pilgrims Path", category: "flutter", desc: "Hajj & Umrah companion with turn-by-turn navigation, Dua collection, Tasbeeh counter, and prayer timings.", tech: ["Flutter","Dart","Firebase"], github: "https://github.com/hanzla-farooq77/pilgrims_path", image: "", live: "", color: "#0f172a", accent: "#38bdf8" },
-  { id: 3, title: "Covid 19 Tracker", category: "flutter", desc: "Flutter app tracking live Covid-19 stats globally and by country with clean charts and real-time data.", tech: ["Flutter","Dart","REST API"], github: "https://github.com/hanzla-farooq77/covid-19-App", image: "", live: "", color: "#0a0f1e", accent: "#2dd4bf" },
-  { id: 4, title: "Internee.pk System", category: "backend", desc: "Admin dashboard with task assignment, intern progress tracking, Firebase integration and smart search.", tech: ["React","Firebase","Node.js"], github: "https://github.com/hanzla-farooq77/internee_learningapp", image: "", live: "", color: "#0d0a1e", accent: "#818cf8" },
-  { id: 5, title: "HanzyTune Player", category: "flutter", desc: "Local music player with audio controls, playlist support, equalizer and adaptive dark/light theme.", tech: ["Flutter","Dart","Provider"], github: "https://github.com/hanzla-farooq77/hanzytunes", image: "", live: "", color: "#12091e", accent: "#c084fc" },
-  { id: 6, title: "Auth REST API", category: "backend", desc: "Production-ready authentication API with JWT, refresh tokens, password hashing and role-based access.", tech: ["Node.js","Express","MongoDB","JWT"], github: "https://github.com/hanzla-farooq77", image: "", live: "", color: "#081a12", accent: "#4ade80" },
-  { id: 7, title: "E-Commerce App", category: "fullstack", desc: "Flutter shopping app with product catalog, cart, checkout flow and secure payment integration.", tech: ["Flutter","Node.js","Firebase","Stripe"], github: "https://github.com/hanzla-farooq77/", image: "", live: "", color: "#1a0a0a", accent: "#f87171" },
-  { id: 8, title: "Movie App", category: "fullstack", desc: "A modern movie discovery app built with Flutter using TMDB API, Riverpod state management, Hive local storage, Dio, and Firebase Authentication.", tech: ["Flutter","Firebase Auth","Rest Api"], github: "https://github.com/hanzla-farooq77/movie_app", image: "", live: "", color: "#1a0a0a", accent: "#f87171" },
-  { id: 9, title: "Notes App", category: "fullstack", desc: "A fast offline-first notes app built with Flutter and Hive local storage for quick create, edit and delete.", tech: ["Flutter","HIVE"], github: "https://github.com/hanzla-farooq77/notesapp_with_hive", image: "", live: "", color: "#1a0a0a", accent: "#f87171" },
+  { id: 1, title: "Habit Tracker", category: "flutter", desc: "A modern habit tracking app with daily progress, analytics, reminders, and secure user authentication.", tech: ["Flutter","Dart","Firebase","Riverpod","Hive"], github: "https://github.com/hanzla-farooq77/habit_tracker_app", image: "", live: "", color: "#1c140d", accent: "#f2b866" },
+  { id: 2, title: "Pilgrims Path", category: "flutter", desc: "Hajj & Umrah companion with turn-by-turn navigation, Dua collection, Tasbeeh counter, and prayer timings.", tech: ["Flutter","Dart","Firebase"], github: "https://github.com/hanzla-farooq77/pilgrims_path", image: "", live: "", color: "#1c140d", accent: "#e2865a" },
+  { id: 3, title: "Covid 19 Tracker", category: "flutter", desc: "Flutter app tracking live Covid-19 stats globally and by country with clean charts and real-time data.", tech: ["Flutter","Dart","REST API"], github: "https://github.com/hanzla-farooq77/covid-19-App", image: "", live: "", color: "#18110b", accent: "#4fb8b0" },
+  { id: 4, title: "Internee.pk System", category: "backend", desc: "Admin dashboard with task assignment, intern progress tracking, Firebase integration and smart search.", tech: ["React","Firebase","Node.js"], github: "https://github.com/hanzla-farooq77/internee_learningapp", image: "", live: "", color: "#1f150e", accent: "#e8a87c" },
+  { id: 5, title: "HanzyTune Player", category: "flutter", desc: "Local music player with audio controls, playlist support, equalizer and adaptive dark/light theme.", tech: ["Flutter","Dart","Provider"], github: "https://github.com/hanzla-farooq77/hanzytunes", image: "", live: "", color: "#1a1210", accent: "#d98a6c" },
+  { id: 6, title: "Auth REST API", category: "backend", desc: "Production-ready authentication API with JWT, refresh tokens, password hashing and role-based access.", tech: ["Node.js","Express","MongoDB","JWT"], github: "https://github.com/hanzla-farooq77", image: "", live: "", color: "#14150d", accent: "#f6d08a" },
+  { id: 7, title: "E-Commerce App", category: "fullstack", desc: "Flutter shopping app with product catalog, cart, checkout flow and secure payment integration.", tech: ["Flutter","Node.js","Firebase","Stripe"], github: "https://github.com/hanzla-farooq77/", image: "", live: "", color: "#201210", accent: "#e0705a" },
+  { id: 8, title: "Movie App", category: "fullstack", desc: "A modern movie discovery app built with Flutter using TMDB API, Riverpod state management, Hive local storage, Dio, and Firebase Authentication.", tech: ["Flutter","Firebase Auth","Rest Api"], github: "https://github.com/hanzla-farooq77/movie_app", image: "", live: "", color: "#201210", accent: "#e0705a" },
+  { id: 9, title: "Notes App", category: "fullstack", desc: "A fast offline-first notes app built with Flutter and Hive local storage for quick create, edit and delete.", tech: ["Flutter","HIVE"], github: "https://github.com/hanzla-farooq77/notesapp_with_hive", image: "", live: "", color: "#201210", accent: "#e0705a" },
 ];
 
 const githubSVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
@@ -430,7 +424,7 @@ function renderProjects(filter = "all") {
   grid.innerHTML = filtered.map((p, i) => `
     <div class="project-card reveal">
       <div class="project-thumb${p.image ? " has-img" : ""}">
-        <div class="project-thumb-bg" style="background-color:${p.color};background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(160deg,${p.color},#060912);">
+        <div class="project-thumb-bg" style="background-color:${p.color};background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(160deg,${p.color},#0a0705);">
           <div class="thumb-glow" style="width:220px;height:220px;background:${p.accent};opacity:.22;top:-70px;right:-50px;"></div>
           ${p.image ? `<img class="thumb-img" src="${p.image}" alt="${p.title} screenshot" loading="lazy" onerror="this.parentElement.parentElement.classList.remove('has-img');this.remove()">` : ""}
           <div class="thumb-num" style="color:${p.accent};">0${i + 1}</div>
@@ -511,6 +505,20 @@ window.addEventListener("scroll", () => {
   backTop.classList.toggle("visible", window.scrollY > 500);
 });
 
+/* ── SCROLL PROGRESS + ACTIVE NAV ── */
+const progressBar = document.getElementById("progress");
+window.addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+});
+const navAnchors = [...document.querySelectorAll(".nav-links a")];
+const secObs = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (e.isIntersecting) navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section[id]").forEach((sec) => secObs.observe(sec));
+
 /* ── MOBILE MENU ── */
 let menuOpen = false;
 function toggleMenu() {
@@ -572,7 +580,7 @@ class Particle {
     this.size = Math.random() * 1.5 + 0.3;
     this.vx = (Math.random() - 0.5) * 0.3; this.vy = (Math.random() - 0.5) * 0.3;
     this.alpha = Math.random() * 0.5 + 0.1;
-    const c = ["94,234,212", "129,140,248", "244,114,182"];
+    const c = ["242,184,102", "226,134,90", "79,184,176"];
     this.color = c[Math.floor(Math.random() * c.length)];
   }
   update() {
@@ -620,3 +628,4 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
+
